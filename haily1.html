@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haily Baquiran Cadiente | 1st Birthday & Christening</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fff0f3;
+            --gold-pink: #f48fb1;
+            --metallic-gold: #d4af37;
+            --dark-rose: #ad1457;
+            --text-brown: #5d4037;
+            --google-blue: #4285F4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-brown);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: var(--soft-pink);
+        }
+
+        /* --- FALLING PETALS --- */
+        #petalLayer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+        .petal { position: absolute; border-radius: 150% 0 150% 0; opacity: 0; animation: fallSway 10s linear infinite; }
+        @keyframes fallSway {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(110vh) translateX(120px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- SECTIONS --- */
+        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 20px; background-size: cover; background-position: center; position: relative; }
+        #page1 { background-image: linear-gradient(rgba(255,255,255,0.4), rgba(255,240,243,0.4)), url('haily1.jpg'); }
+        #page2 { background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('haily2.jpg'); }
+        #page3 { background-image: linear-gradient(rgba(255,255,255,0.6), var(--soft-pink)), url('haily3.jpg'); }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--dark-rose); margin: 10px 0; line-height: 1.1; }
+        .sub-text { letter-spacing: 3px; font-size: 0.75rem; color: var(--metallic-gold); font-weight: bold; text-transform: uppercase; }
+        .line { width: 50px; border: 1px solid var(--metallic-gold); margin: 15px auto; }
+
+        /* --- PHOTO GRID --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 900px; margin: 30px auto; }
+        .polaroid { background: white; padding: 8px 8px 18px 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transform: rotate(var(--r)); transition: 0.3s ease-in-out; cursor: pointer; }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 10; box-shadow: 0 10px 25px rgba(173, 20, 87, 0.2); }
+        .polaroid img { width: 100%; height: 120px; object-fit: cover; }
+        .polaroid p { font-family: 'Dancing Script', cursive; font-size: 0.85rem; margin-top: 5px; color: var(--dark-rose); }
+
+        /* --- MODALS --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal.active { display: flex; opacity: 1; }
+        .cash-card { background: white; padding: 25px; border-radius: 20px; width: 90%; max-width: 340px; text-align: center; border: 3px solid var(--metallic-gold); transform: scale(0.8); transition: 0.3s; }
+        .modal.active .cash-card { transform: scale(1); }
+
+        /* --- BUTTONS --- */
+        .btn-main { display: inline-block; padding: 14px 35px; background: linear-gradient(45deg, var(--metallic-gold), var(--gold-pink)); color: white; border-radius: 30px; font-weight: bold; border: none; cursor: pointer; margin-top: 15px; font-size: 0.9rem; text-decoration: none; transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(173, 20, 87, 0.3); }
+        
+        .btn-rsvp { background: linear-gradient(45deg, var(--dark-rose), var(--gold-pink)); width: 100%; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .btn-map { display: inline-block; background-color: var(--google-blue); color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-size: 0.75rem; font-weight: bold; margin-top: 10px; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-map:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        .btn-dont-click { background: #ff4757; color: white; padding: 12px 25px; border-radius: 50px; font-weight: 900; cursor: pointer; border: 3px solid #ff6b81; margin-top: 10px; animation: wiggle 1.5s infinite; }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            10%, 30% { transform: rotate(-3deg); }
+            20% { transform: rotate(3deg); }
+        }
+
+        .venue-img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--gold-pink); margin-bottom: 5px; object-fit: cover; background: white; cursor: zoom-in; transition: 0.3s; }
+        .venue-img:hover { transform: scale(1.1); }
+
+        .countdown { display: flex; gap: 8px; margin-bottom: 25px; }
+        .time-box { background: white; padding: 10px; border-radius: 10px; min-width: 60px; border: 1px solid var(--gold-pink); font-size: 0.7rem; }
+        .time-box span { display: block; font-size: 1.2rem; font-weight: bold; color: var(--dark-rose); }
+        .details-container { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 25px; border: 2px dashed var(--metallic-gold); max-width: 480px; width: 100%; }
+
+        @media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="petalLayer"></div>
+
+    <div id="zoomModal" class="modal" onclick="closeModal('zoomModal')">
+        <img id="zoomedImg" src="" style="max-width: 85%; border: 5px solid white; border-radius: 4px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+    </div>
+
+    <div id="cashModal" class="modal" onclick="closeModal('cashModal')">
+        <div class="cash-card" onclick="event.stopPropagation()">
+            <h3 style="font-family: 'Dancing Script'; color: var(--dark-rose); font-size: 1.8rem;">Aha! We knew it!</h3>
+            <p style="font-size: 0.8rem; margin-bottom: 15px;">Scan to send a digital gift to Haily:</p>
+            <img src="gcash_qr.png" onerror="this.src='https://via.placeholder.com/250?text=Scan+QR+Code'" style="width: 100%; max-width: 230px; border-radius: 10px;">
+            <p style="font-weight: bold; margin-top: 10px; font-size: 0.9rem;">Haily Baquiran Cadiente</p>
+            <button class="btn-main" onclick="closeModal('cashModal')">Close</button>
+        </div>
+    </div>
+
+    <section id="page1">
+        <p class="sub-text">Our Little Bloom is Turning One</p>
+        <div class="line"></div>
+        <h1>Haily Baquiran <br> Cadiente</h1>
+        <p style="font-weight: bold; color: var(--metallic-gold); font-size: 0.8rem; letter-spacing: 2px;">
+            1ST BIRTHDAY & CHRISTENING
+        </p>
+        <button class="btn-main" onclick="document.getElementById('page2').scrollIntoView()">VIEW GALLERY</button>
+    </section>
+
+    <section id="page2">
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.3rem; color: var(--metallic-gold);">12 Months of Haily</h2>
+        <div class="gallery-grid">
+            <script>
+                for(let i=1; i<=12; i++) {
+                    let rot = (Math.random() * 6 - 3).toFixed(1);
+                    document.write(`
+                        <div class="polaroid" style="--r: ${rot}deg" onclick="openZoom('m${i}.jpg')">
+                            <img src="m${i}.jpg" onerror="this.src='https://via.placeholder.com/200/fce4ec/ad1457?text=Month+${i}'">
+                            <p>${i === 12 ? '1 Year' : i + ' Months'}</p>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+        <button class="btn-main" onclick="document.getElementById('page3').scrollIntoView()">EVENT DETAILS</button>
+    </section>
+
+    <section id="page3">
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span>Days</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="mins">00</span>Mins</div>
+            <div class="time-box"><span id="secs">00</span>Secs</div>
+        </div>
+
+        <div class="details-container">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2rem; color: var(--dark-rose); margin-bottom: 20px;">April 12, 2026</h2>
+
+            <div style="margin-bottom: 25px;">
+                <img src="church_logo.png" class="venue-img" onclick="openZoom('church_logo.png')" onerror="this.src='https://via.placeholder.com/100/f48fb1/ffffff?text=Church'">
+                <p style="color:var(--dark-rose); font-weight:bold; font-size: 0.85rem;">THE CEREMONY (10:00 AM)</p>
+                <p style="font-size: 0.85rem;">St. Paul the Apostle Parish, Cabagan, Isabela</p>
+                <a href="https://maps.app.goo.gl/3ZgWAgp5hTMRv_N-9" target="_blank" class="btn-map">📍 OPEN IN GOOGLE MAPS</a>
+            </div>
+            
+            <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px dashed #ddd;">
+                <img src="reception_venue.jpg" class="venue-img" onclick="openZoom('reception_venue.jpg')" onerror="this.src='https://via.placeholder.com/100/d4af37/ffffff?text=Party'">
+                <p style="color:var(--dark-rose); font-weight:bold; font-size: 0.85rem;">THE RECEPTION</p>
+                <p style="font-size: 0.85rem;">Advance Montessori Education Center, Tumauini, Isabela</p>
+                <a href="https://maps.app.goo.gl/fh4B4ZvhTMR0VPdcC" target="_blank" class="btn-map">📍 OPEN IN GOOGLE MAPS</a>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <p class="sub-text" style="font-size: 0.7rem; margin-bottom: 10px;">KINDLY CONFIRM BY APRIL 5</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSd_PrueM0s2lOAEwpuNCULtlyGf5MTrWE0NDZlNTHq3YCPUkw/viewform?usp=sharing&ouid=112224299993507166451" target="_blank" class="btn-main btn-rsvp">
+                    💌 CLICK HERE TO RSVP
+                </a>
+            </div>
+
+            <div style="padding: 15px; background: #fffafb; border-radius: 15px; border: 1px solid var(--soft-pink);">
+                <p class="sub-text" style="font-size: 0.65rem; margin-bottom: 5px;">GIFT GUIDE & WISH LIST</p>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 8px;">
+                    <span class="gift-tag">🍼 Baby Milk </span>
+                    <span class="gift-tag">👗 Clothes </span>
+                    <span class="gift-tag">🧸 Educational Toys</span>
+                    <span class="gift-tag">🧷 Baby Essentials</span>
+                </div>
+                <button class="btn-dont-click" onclick="openModal('cashModal')">DONT CLICK! 🙊</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Petal Logic
+        const layer = document.getElementById('petalLayer');
+        for (let i = 0; i < 25; i++) {
+            let p = document.createElement('div');
+            p.className = 'petal';
+            p.style.width = (Math.random()*12+8)+'px';
+            p.style.height = (parseFloat(p.style.width)*1.2)+'px';
+            p.style.left = Math.random()*100+'vw';
+            p.style.backgroundColor = ['#fff0f3','#f48fb1','#ffd1dc'][Math.floor(Math.random()*3)];
+            p.style.animationDelay = Math.random()*10+'s';
+            layer.appendChild(p);
+        }
+
+        // Timer Logic
+        const target = new Date("April 12, 2026 10:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = target - now;
+            document.getElementById("days").innerText = String(Math.max(0, Math.floor(d / 86400000))).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.max(0, Math.floor((d % 86400000) / 3600000))).padStart(2, '0');
+            document.getElementById("mins").innerText = String(Math.max(0, Math.floor((d % 3600000) / 60000))).padStart(2, '0');
+            document.getElementById("secs").innerText = String(Math.max(0, Math.floor((d % 60000) / 1000))).padStart(2, '0');
+        }, 1000);
+
+        function openZoom(src) { document.getElementById('zoomedImg').src = src; openModal('zoomModal'); }
+        function openModal(id) { 
+            const m = document.getElementById(id); 
+            m.style.display = 'flex'; 
+            setTimeout(() => m.classList.add('active'), 10); 
+        }
+        function closeModal(id) { 
+            const m = document.getElementById(id); 
+            m.classList.remove('active'); 
+            setTimeout(() => m.style.display = 'none', 300); 
+        }
+    </script>
+</body>
+</html>
